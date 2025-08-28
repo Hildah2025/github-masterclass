@@ -1,0 +1,256 @@
+Below are two files. Create them side‑by‑side in the same folder so the external stylesheet loads.
+
+---
+
+## `index.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Demo of HTML+CSS: selectors, box model, consistent spacing & layout" />
+  <title>HTML + CSS Demo</title>
+  <!-- External stylesheet (no inline CSS) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 id="hero">HTML + CSS Demo</h1>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#cards">Cards</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="features" class="section">
+      <h2>Selectors & Box Model</h2>
+      <p class="lead">This page demonstrates element, class, ID, descendant, attribute, pseudo-class, and pseudo-element selectors; plus the CSS box model with consistent spacing.</p>
+      <ul class="feature-list">
+        <li data-level="basic">Element, Class, ID</li>
+        <li data-level="pro">Descendant & Attribute</li>
+        <li data-level="pro">Pseudo-classes (:hover, :focus) & Pseudo-elements (::before)</li>
+      </ul>
+    </section>
+
+    <section id="cards" class="section">
+      <h2>Card Grid</h2>
+      <div class="grid">
+        <article class="card">
+          <h3 class="card__title">Card One</h3>
+          <p>Cards use padding, border, and margin to showcase the <strong>box model</strong>.</p>
+          <a class="button" href="#contact">Learn more</a>
+        </article>
+
+        <article class="card highlight" data-level="pro">
+          <h3 class="card__title">Featured Card</h3>
+          <p class="muted">This card also matches an <em>attribute selector</em> via <code>data-level="pro"</code>.</p>
+          <button class="button" type="button">Action</button>
+        </article>
+
+        <article class="card">
+          <h3 class="card__title">Card Three</h3>
+          <p>Consistent spacing is managed with CSS variables (a small, sensible scale).</p>
+          <a class="button outline" href="#features">See details</a>
+        </article>
+      </div>
+    </section>
+
+    <aside class="tip" role="note" aria-label="Tip">
+      <p><strong>Tip:</strong> Resize the window to see responsive spacing and layout.
+      </p>
+    </aside>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <form class="form" action="#" method="post">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Tell us what's up..."></textarea>
+
+        <button class="button" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>&copy; <span id="year"></span> Demo Co.</small>
+    </div>
+  </footer>
+
+  <script>
+    // Tiny enhancement: keep the year current (no styling here)
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+```
+
+---
+
+## `styles.css`
+
+```css
+/* =========================
+   Base & Design Tokens
+   ========================= */
+:root {
+  /* Spacing scale (consistent spacing) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+
+  /* Sizing */
+  --max-w: 72rem;      /* ~1152px */
+
+  /* Colors */
+  --bg: #0f172a;       /* slate-900 */
+  --surface: #111827;  /* gray-900 */
+  --muted: #94a3b8;    /* slate-400 */
+  --text: #e5e7eb;     /* gray-200 */
+  --brand: #60a5fa;    /* blue-400 */
+  --brand-strong: #3b82f6; /* blue-500 */
+  --border: #1f2937;   /* gray-800 */
+}
+
+/* Universal selector demonstrates global box-sizing for predictable layouts */
+* { box-sizing: border-box; }
+
+/* Element selectors */
+html, body { height: 100%; }
+body {
+  margin: 0; /* part of box model: outer whitespace */
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.6;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg), var(--surface));
+}
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 var(--space-4); }
+p { margin: 0 0 var(--space-4); }
+
+/* Layout helpers */
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;  /* centers content */
+  padding-inline: var(--space-4);
+}
+.section { padding-block: var(--space-8); }
+
+/* Header & nav (descendant selector usage) */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+}
+.site-header .nav { /* descendant selector */
+  list-style: none; margin: 0; padding: var(--space-3) 0; display: flex; gap: var(--space-4);
+}
+.site-header .nav a { /* descendant selector + element */
+  text-decoration: none; color: var(--text); opacity: 0.9; padding: var(--space-2) var(--space-3);
+  border-radius: 0.5rem;
+}
+.site-header .nav a:hover, .site-header .nav a:focus { /* pseudo-classes */
+  background: var(--border); outline: none;
+}
+
+/* ID selector */
+#hero { font-size: clamp(1.5rem, 3vw + 1rem, 3rem); letter-spacing: 0.3px; }
+
+/* Feature list demonstrates attribute selector and pseudo-element */
+.feature-list { display: grid; gap: var(--space-2); padding-left: 1.25rem; }
+.feature-list li[data-level="pro"] { /* attribute selector */
+  color: var(--brand);
+}
+.feature-list li::before { /* pseudo-element */
+  content: "• "; color: var(--muted);
+}
+
+/* Grid of cards (responsive) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-6);
+}
+
+/* Class selectors showing the box model clearly */
+.card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);   /* border (box model) */
+  border-radius: 0.9rem;
+  padding: var(--space-6);           /* padding (box model) */
+  margin: 0;                         /* keep grid gaps consistent */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.card.highlight { border-color: var(--brand-strong); box-shadow: 0 10px 24px rgba(59, 130, 246, 0.2); }
+.card__title { margin-bottom: var(--space-3); }
+.muted { color: var(--muted); }
+
+/* Buttons demonstrating state styles */
+.button {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 0.6rem;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #0b1020;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.button:hover, .button:focus { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(96, 165, 250, 0.35); outline: none; }
+.button:active { transform: translateY(0); }
+.button.outline { background: transparent; color: var(--text); }
+
+/* Form controls (focus ring for accessibility) */
+.form {
+  display: grid; gap: var(--space-4); max-width: 32rem;
+}
+.form label { font-weight: 600; }
+.form input, .form textarea {
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: rgba(255,255,255,0.03);
+  color: var(--text);
+}
+.form input:focus, .form textarea:focus {
+  outline: 2px solid var(--brand); outline-offset: 2px;
+}
+
+/* Aside tip box showing spacing & box model */
+.tip {
+  border: 1px dashed var(--border);
+  border-radius: 0.9rem;
+  padding: var(--space-4);
+  margin-block: var(--space-8);
+  background: rgba(255,255,255,0.03);
+}
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--border); margin-top: var(--space-8); }
+.site-footer .container { padding-block: var(--space-4); }
+
+/* Responsive rhythm (consistent spacing/sizing) */
+@media (max-width: 42rem) {
+  .section { padding-block: var(--space-6); }
+  .site-header .nav { gap: var(--space-3); }
+}
+```
